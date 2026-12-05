@@ -157,11 +157,80 @@ void checkCompatibility() {
 }
 // ================= MEMBER 2 END =================
 
-// ================= MEMBER 3 START =================
+// ================= MEMBER 3 START: Bill & File Save =================
 void showBillAndSave() {
-    // Member 3 (Syed Ammar Haider) will add billing and file saving code here
+    if (selCpu == -1 || selMobo == -1 || selRam == -1 ||
+        selGpu == -1 || selPsu == -1 || selMon == -1) {
+        printf("\n[!] Please select all 6 parts first!\n");
+        return;
+    }
+
+    char userName[50];
+    int budget, save;
+    int total = cpu[selCpu].price + mobo[selMobo].price + ram[selRam].price
+                + gpu[selGpu].price + psu[selPsu].price + monitor[selMon].price;
+
+    printf("\nEnter your name: ");
+    scanf(" %[^\n]", userName);
+    printf("Enter your budget (Tk): ");
+    scanf("%d", &budget);
+
+    printf("\n=========================================\n");
+    printf("               NETWORK BUG\n");
+    printf("             FINAL PC BILL\n");
+    printf("=========================================\n");
+    printf("Customer    : %s\n", userName);
+    printf("Served By   : %s\n", salesmen[selSalesman]);
+    printf("-----------------------------------------\n");
+    printf("CPU         : %s (%d Tk)\n", cpu[selCpu].name, cpu[selCpu].price);
+    printf("Motherboard : %s (%d Tk)\n", mobo[selMobo].name, mobo[selMobo].price);
+    printf("RAM         : %s (%d Tk)\n", ram[selRam].name, ram[selRam].price);
+    printf("GPU         : %s (%d Tk)\n", gpu[selGpu].name, gpu[selGpu].price);
+    printf("PSU         : %s (%d Tk)\n", psu[selPsu].name, psu[selPsu].price);
+    printf("Monitor     : %s (%d Tk)\n", monitor[selMon].name, monitor[selMon].price);
+    printf("-----------------------------------------\n");
+    printf("Total Cost  : %d Tk\n", total);
+    printf("Your Budget : %d Tk\n", budget);
+
+    if (total <= budget) {
+        printf("Status      : Within Budget (Saved %d Tk)\n", budget - total);
+    } else {
+        printf("Status      : Over Budget by %d Tk!\n", total - budget);
+    }
+
+    printf("\nSave bill to file? (1 = Yes, 0 = No): ");
+    scanf("%d", &save);
+
+    if (save == 1) {
+        FILE *fp = fopen("pc_build.txt", "w");
+        if (fp == NULL) {
+            printf("Error: Could not create file!\n");
+            return;
+        }
+        fprintf(fp, "=========================================\n");
+        fprintf(fp, "               NETWORK BUG\n");
+        fprintf(fp, "        CUSTOM PC BUILD QUOTATION\n");
+        fprintf(fp, "=========================================\n");
+        fprintf(fp, "Customer    : %s\n", userName);
+        fprintf(fp, "Served By   : %s\n", salesmen[selSalesman]);
+        fprintf(fp, "-----------------------------------------\n");
+        fprintf(fp, "CPU         : %s (%d Tk)\n", cpu[selCpu].name, cpu[selCpu].price);
+        fprintf(fp, "Motherboard : %s (%d Tk)\n", mobo[selMobo].name, mobo[selMobo].price);
+        fprintf(fp, "RAM         : %s (%d Tk)\n", ram[selRam].name, ram[selRam].price);
+        fprintf(fp, "GPU         : %s (%d Tk)\n", gpu[selGpu].name, gpu[selGpu].price);
+        fprintf(fp, "PSU         : %s (%d Tk)\n", psu[selPsu].name, psu[selPsu].price);
+        fprintf(fp, "Monitor     : %s (%d Tk)\n", monitor[selMon].name, monitor[selMon].price);
+        fprintf(fp, "-----------------------------------------\n");
+        fprintf(fp, "Total Cost  : %d Tk\n", total);
+        fprintf(fp, "Your Budget : %d Tk\n", budget);
+        fclose(fp);
+        printf("Saved to 'pc_build.txt' successfully!\n");
+    }
 }
 // ================= MEMBER 3 END =================
+    // Member 3 (Syed Ammar Haider) will add billing and file saving code here
+}
+
 
 // ================= MAIN FUNCTION =================
 int main() {
