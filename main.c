@@ -78,13 +78,11 @@ void selectSalesman() {
         printf("  %d. %s\n", i + 1, salesmen[i]);
     }
 
-    printf("\nEnter choice (1-3): ");
-    scanf("%d", &ch);
-    while (ch < 1 || ch > 3) {
+  printf("\nEnter choice (1-3): ");
+    while (scanf("%d", &ch) != 1 || ch < 1 || ch > 3) {
+        while (getchar() != '\n'); // Clear wrong input
         printf("Invalid choice! Enter 1 to 3: ");
-        scanf("%d", &ch);
     }
-
     selSalesman = ch - 1;
     printf("\n>> Hello! %s will assist you today.\n", salesmen[selSalesman]);
 }
@@ -141,11 +139,10 @@ int selectPart(struct Part list[], int count, const char title[], int mode) {
         }
     }
 
-    printf("Enter choice (1-%d): ", count);
-    scanf("%d", &ch);
-    while (ch < 1 || ch > count) {
+  printf("Enter choice (1-%d): ", count);
+    while (scanf("%d", &ch) != 1 || ch < 1 || ch > count) {
+        while (getchar() != '\n'); // Clear wrong input
         printf("Invalid choice! Enter 1 to %d: ", count);
-        scanf("%d", &ch);
     }
     return ch - 1;
 }
@@ -241,8 +238,11 @@ int main() {
     while (1) {
         showMenu();
         printf("Enter your choice: ");
-        scanf("%d", &choice);
-
+    if (scanf("%d", &choice) != 1) {
+        while (getchar() != '\n'); // Clear wrong input
+        printf("\nInvalid choice! Please enter a number.\n");
+        continue;
+    }
         switch (choice) {
             case 1:
                 selCpu = selectPart(cpu, 7, "CPU", 1);
