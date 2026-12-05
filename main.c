@@ -229,8 +229,6 @@ void showBillAndSave() {
 }
 
 // ================= MEMBER 3 END =================
-}
-
 
 // ================= MAIN FUNCTION =================
 int main() {
