@@ -148,8 +148,7 @@ int selectPart(struct Part list[], int count, const char title[], int mode) {
 }
 // ================= MEMBER 1 END =================
 
-// ================= MEMBER 2 START =================
-    // Member 2 (Mehedi // ================= MEMBER 2 START: Compatibility Checker =================
+ // ================= MEMBER 2 START: Compatibility Checker =================
     void checkCompatibility() {
     // 0. Check if all 6 parts are selected
     if (selCpu == -1 || selMobo == -1 || selRam == -1 ||
@@ -211,8 +210,7 @@ int selectPart(struct Part list[], int count, const char title[], int mode) {
         printf("Status: %d issue(s) found! Please change parts.\n", issues);
     }
 }
-// ================= MEMBER 2 END =================Hasan) will add compatibility checker code here
-}
+
 // ================= MEMBER 2 END =================
 
 // ================= MEMBER 3 START: Bill & File Save =================
