@@ -149,8 +149,69 @@ int selectPart(struct Part list[], int count, const char title[], int mode) {
 // ================= MEMBER 1 END =================
 
 // ================= MEMBER 2 START =================
-void checkCompatibility() {
-    // Member 2 (Mehedi Hasan) will add compatibility checker code here
+    // Member 2 (Mehedi // ================= MEMBER 2 START: Compatibility Checker =================
+    void checkCompatibility() {
+    // 0. Check if all 6 parts are selected
+    if (selCpu == -1 || selMobo == -1 || selRam == -1 ||
+        selGpu == -1 || selPsu == -1 || selMon == -1) {
+        printf("\n[!] Please select all 6 parts first!\n");
+        return;
+    }
+
+    // Store selected parts in simple variable names
+    struct Part myCpu  = cpu[selCpu];
+    struct Part myMobo = mobo[selMobo];
+    struct Part myRam  = ram[selRam];
+    struct Part myGpu  = gpu[selGpu];
+    struct Part myPsu  = psu[selPsu];
+    struct Part myMon  = monitor[selMon];
+
+    int issues = 0;
+    int needWatt = myCpu.watt + myGpu.watt + 150;
+
+    printf("\n========= COMPATIBILITY REPORT =========\n");
+
+    // 1. CPU & Motherboard socket check
+    if (strcmp(myCpu.socket, myMobo.socket) == 0) {
+        printf("[OK] CPU & Motherboard match (%s)\n", myCpu.socket);
+    } else {
+        printf("[MISMATCH] CPU (%s) & Motherboard (%s) do not match!\n", myCpu.socket, myMobo.socket);
+        issues++;
+    }
+
+    // 2. RAM & Motherboard type check
+    if (strcmp(myRam.ramType, myMobo.ramType) == 0) {
+        printf("[OK] RAM & Motherboard match (%s)\n", myRam.ramType);
+    } else {
+        printf("[MISMATCH] RAM (%s) & Motherboard (%s) do not match!\n", myRam.ramType, myMobo.ramType);
+        issues++;
+    }
+
+    // 3. Power Supply check
+    if (myPsu.watt >= needWatt) {
+        printf("[OK] PSU is enough (Need: %dW, Selected: %dW)\n", needWatt, myPsu.watt);
+    } else {
+        printf("[MISMATCH] Low PSU! Need %dW, Selected %dW.\n", needWatt, myPsu.watt);
+        issues++;
+    }
+
+    // 4. Monitor & GPU check
+    if (strcmp(myGpu.name, "No GPU") == 0 && strcmp(myMon.socket, "1080p") != 0) {
+        printf("[MISMATCH] %s needs a dedicated GPU!\n", myMon.name);
+        issues++;
+    } else {
+        printf("[OK] Monitor (%s) is compatible.\n", myMon.socket);
+    }
+
+    // Final Result
+    printf("----------------------------------------\n");
+    if (issues == 0) {
+        printf("Status: Perfect Build! No issues found.\n");
+    } else {
+        printf("Status: %d issue(s) found! Please change parts.\n", issues);
+    }
+}
+// ================= MEMBER 2 END =================Hasan) will add compatibility checker code here
 }
 // ================= MEMBER 2 END =================
 
